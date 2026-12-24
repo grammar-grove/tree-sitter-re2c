@@ -448,7 +448,12 @@ module.exports = grammar({
     // ========
     // A line comment runs to the end of the line, and a backslash-newline continues it.
     comment: ($) =>
-      choice(token(prec(2, seq("//", /(\\\r?\n|[^\n])*/))), token(prec(-1, seq("/*", COMMENT_BODY, COMMENT_END)))),
+      choice(
+        token(prec(2, seq("//", /(\\\r?\n|[^\n])*/))),
+        // The terminator is optional so that an unclosed comment is consumed once instead of being rescanned from every
+        // later `/*`. It still leaves its block without a closing `*/`, which is a parse error.
+        token(prec(-1, seq("/*", COMMENT_BODY, optional(COMMENT_END)))),
+      ),
 
     linedir: ($) => seq("#", "line", $._filename, optional($._linenum), /\r?\n/),
 

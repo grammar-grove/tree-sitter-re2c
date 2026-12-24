@@ -142,3 +142,23 @@ Line comment continued by a backslash
 (re2c
   (global_block)
   (comment))
+
+================================================================================
+Unclosed comments run to the end of input
+================================================================================
+
+/*!re2c
+  "x" {} /* first /* second
+
+--------------------------------------------------------------------------------
+
+(re2c
+  (global_block
+    (body
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action))))
+  (comment)
+  (MISSING "*/"))
