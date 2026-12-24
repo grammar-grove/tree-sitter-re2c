@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "re2c",
   "word": "identifier",
   "rules": {
@@ -86,7 +87,15 @@
           ]
         },
         {
-          "type": "STRING",
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PATTERN",
+              "value": "\\*+\\/"
+            }
+          },
+          "named": false,
           "value": "*/"
         }
       ]
@@ -748,7 +757,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "([^*]|[\\r\\n]|(\\*+([^*/]|[\\r\\n])))*"
+            "value": "([^*]|\\*+[^*/])*"
           }
         ]
       }
@@ -981,6 +990,10 @@
             {
               "type": "SYMBOL",
               "name": "set_condenumprefix"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "set_labelprefix"
             },
             {
               "type": "SYMBOL",
@@ -3220,7 +3233,7 @@
                 },
                 {
                   "type": "PATTERN",
-                  "value": "(\\\\(.|\\r?\\n)|[^\\\\\\n])*"
+                  "value": "(\\\\\\r?\\n|[^\\n])*"
                 }
               ]
             }
@@ -3240,11 +3253,11 @@
                 },
                 {
                   "type": "PATTERN",
-                  "value": "[^*]*\\*+([^/*][^*]*\\*+)*"
+                  "value": "([^*]|\\*+[^*/])*"
                 },
                 {
-                  "type": "STRING",
-                  "value": "/"
+                  "type": "PATTERN",
+                  "value": "\\*+\\/"
                 }
               ]
             }
@@ -3335,5 +3348,6 @@
   "supertypes": [
     "_atom",
     "_escape"
-  ]
+  ],
+  "reserved": {}
 }

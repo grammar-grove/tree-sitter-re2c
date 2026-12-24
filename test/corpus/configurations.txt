@@ -61,3 +61,18 @@ Configuration/value/field expression (.)
           value: (field_expression
             argument: (identifier)
             field: (field_identifier)))))))
+
+=========================================
+Configuration/labelprefix
+=========================================
+/*!re2c
+  re2c:labelprefix = "state";
+*/
+---
+
+(re2c
+  (global_block
+    (body
+      (configuration
+        (set_labelprefix
+          value: (dstring))))))

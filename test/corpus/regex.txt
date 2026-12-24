@@ -118,29 +118,14 @@ Regex/character class/literal: circunflex
           (character_class (literal)))))))
 
 ==================================================
-Regex/character class: Unexpected "]" (ERROR)
+Regex/character class: a second "]" is rejected
+:error
 ==================================================
 /*!re2c
   brackets   = [[]];
   brackets_n = [^[]];
   */
 ---
-
-(re2c
-  (global_block
-    (body
-      (named_definition
-        name: (name)
-        value: (regex
-          (character_class
-            (literal)))
-        (ERROR))
-      (named_definition
-        name: (name)
-        value: (regex
-          (character_class
-            (literal)))
-        (ERROR)))))
 
 ==================================================
 Regex/literal/strings

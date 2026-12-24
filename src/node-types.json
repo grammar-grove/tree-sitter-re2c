@@ -217,6 +217,7 @@
   {
     "type": "comment",
     "named": true,
+    "extra": true,
     "fields": {}
   },
   {
@@ -334,6 +335,10 @@
         },
         {
           "type": "set_label",
+          "named": true
+        },
+        {
+          "type": "set_labelprefix",
           "named": true
         },
         {
@@ -1763,6 +1768,54 @@
     }
   },
   {
+    "type": "set_labelprefix",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "dstring",
+            "named": true
+          },
+          {
+            "type": "empty_class_conf",
+            "named": true
+          },
+          {
+            "type": "encoding_policy",
+            "named": true
+          },
+          {
+            "type": "field_expression",
+            "named": true
+          },
+          {
+            "type": "input_conf",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "sstring",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "set_posixcaptures",
     "named": true,
     "fields": {
@@ -2622,20 +2675,16 @@
     "named": true
   },
   {
-    "type": "include",
-    "named": false
-  },
-  {
     "type": "indent",
     "named": false
   },
   {
     "type": "label",
-    "named": true
+    "named": false
   },
   {
     "type": "label",
-    "named": false
+    "named": true
   },
   {
     "type": "labelprefix",
@@ -2735,10 +2784,6 @@
   },
   {
     "type": "tags",
-    "named": false
-  },
-  {
-    "type": "types",
     "named": false
   },
   {

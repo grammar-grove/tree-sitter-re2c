@@ -3,36 +3,33 @@
   "grammars": [
     {
       "name": "re2c",
-      "camelcase": "re2c",
+      "camelcase": "Re2c",
       "title": "re2c",
       "scope": "source.re",
-      "file-types": [
-        "re"
-      ],
-      "injection-regex": "^re2c$",
-      "class-name": "TreeSitterRe2c"
+      "path": ".",
+      "file-types": ["re"],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm",
+      "locals": "queries/locals.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^re2c$"
     }
   ],
   "metadata": {
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "MIT",
     "description": "re2c grammar for tree-sitter",
     "authors": [
       {
         "name": "Alexandre Muller"
+      },
+      {
+        "name": "Amaan Qureshi",
+        "email": "amaanq12@gmail.com"
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-re2c"
+      "repository": "https://github.com/grammar-grove/tree-sitter-re2c"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true,
-    "zig": false
   }
 }

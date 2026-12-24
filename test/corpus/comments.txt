@@ -92,3 +92,53 @@ Comment, conflict, lookahead operator (\)  V
             expr: (name)
             lookahead: (name)))
         (comment)))))
+
+=========================================
+Comment closed by a run of asterisks
+=========================================
+/*!re2c
+  /** digits **/
+  digit = [0-9];
+  /* a * b / c ***/
+**/
+---
+
+(re2c
+  (global_block
+    (comment)
+    (body
+      (named_definition
+        name: (name)
+        value: (regex
+          (character_class
+            (range
+              from: (literal)
+              to: (literal)))))))
+  (comment))
+
+=========================================
+Ignore block closed by a run of asterisks
+=========================================
+/*!ignore:re2c
+  fooo * barr
+**/
+/*!re2c
+*/
+---
+
+(re2c
+  (ignore_block)
+  (global_block))
+
+=========================================
+Line comment continued by a backslash
+=========================================
+/*!re2c
+  // first \
+  second
+*/
+---
+
+(re2c
+  (global_block)
+  (comment))
