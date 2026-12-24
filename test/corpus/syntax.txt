@@ -1,0 +1,300 @@
+==================================================
+Percent blocks
+==================================================
+%{
+  "a" {}
+%}
+%{rules:base
+  "b" {}
+%}
+%{include "defs.re" %}
+---
+
+(re2c
+  (global_block
+    (body
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action))))
+  (rules_block
+    (block_name)
+    (body
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action))))
+  (include_block
+    (dstring)))
+
+==================================================
+Generated code blocks
+==================================================
+/*!types:re2c */
+/*!conditions:re2c:a:b format = "@@"; separator = ", "; */
+/*!svars:re2c format = "int @@;"; */
+/*!mvars:re2c format = "int @@;"; */
+/*!include:re2c "defs.re" */
+/*!use:re2c:base
+  "c" {}
+*/
+---
+
+(re2c
+  (types_block)
+  (conditions_block
+    (block_list
+      (block_name)
+      (block_name))
+    (format_directive
+      (dstring))
+    (separator_directive
+      (dstring)))
+  (svars_block
+    (format_directive
+      (dstring)))
+  (mvars_block
+    (format_directive
+      (dstring)))
+  (include_block
+    (dstring))
+  (use_block
+    (block_name)
+    (body
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action)))))
+
+==================================================
+Host documentation comments and division
+==================================================
+/*! A documented function. */
+int half(int n) { return n % 7 / 2; }
+/*!re2c
+  "a" { x = y / 2; s = `{`; }
+*/
+---
+
+(re2c
+  (host_lang)
+  (global_block
+    (body
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action
+          (host_lang))))))
+
+==================================================
+Configurations with any name or value
+==================================================
+/*!re2c
+  re2c:eof = 0;
+  re2c:encoding:utf8 = 1;
+  re2c:define:YYFILL@len = #;
+  re2c:define:YYFN = ["lex;int", "st;state"];
+  re2c:define:YYPEEK = "peek" "()";
+  re2c:define:YYGETCOND = s->a->cond;
+*/
+---
+
+(re2c
+  (global_block
+    (body
+      (configuration
+        (set_eof
+          (number)))
+      (configuration
+        (set_option
+          (option_name)
+          (option_name)
+          (number)))
+      (configuration
+        (define
+          (option_name)
+          (option_name)
+          (code)))
+      (configuration
+        (define
+          (option_name)
+          (code)))
+      (configuration
+        (define
+          (option_name)
+          (dstring)
+          (dstring)))
+      (configuration
+        (define
+          (option_name)
+          (field_expression
+            (field_expression
+              (identifier)
+              (field_identifier))
+            (field_identifier)))))))
+
+==================================================
+One-line and indented code actions
+==================================================
+/*!re2c
+"a" := one();
+"b" :=
+    two();
+
+    three();
+<init> "c" => next := four();
+* := five();
+*/
+---
+
+(re2c
+  (global_block
+    (body
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action
+          (host_lang)))
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action
+          (host_lang)))
+      (conditional_rule
+        (condition
+          (label))
+        (pattern
+          (regex
+            (dstring)))
+        (shortcut
+          (label))
+        (action
+          (host_lang)))
+      (ordinary_rule
+        (pattern
+          (default))
+        (action
+          (host_lang))))))
+
+==================================================
+Special rules and end of input
+==================================================
+/*!re2c
+  !entry { e(); }
+  !pre_rule { p(); }
+  <!*> !post_rule { q(); }
+  "a" $ { r(); }
+  $ { s(); }
+*/
+---
+
+(re2c
+  (global_block
+    (body
+      (ordinary_rule
+        (pattern
+          (special_rule))
+        (action
+          (host_lang)))
+      (ordinary_rule
+        (pattern
+          (special_rule))
+        (action
+          (host_lang)))
+      (conditional_rule
+        (condition
+          (any))
+        (pattern
+          (special_rule))
+        (action
+          (host_lang)))
+      (ordinary_rule
+        (pattern
+          (regex
+            (concat
+              (dstring)
+              (end_of_input))))
+        (action
+          (host_lang)))
+      (ordinary_rule
+        (pattern
+          (regex
+            (end_of_input)))
+        (action
+          (host_lang))))))
+
+==================================================
+Classes, escapes, closures and negated groups
+==================================================
+/*!re2c
+  empty = [];
+  any = [^];
+  blank = [ \h\000-\377];
+  many = "a" *? (!"b")+;
+*/
+---
+
+(re2c
+  (global_block
+    (body
+      (named_definition
+        (name)
+        (regex
+          (character_class)))
+      (named_definition
+        (name)
+        (regex
+          (character_class)))
+      (named_definition
+        (name)
+        (regex
+          (character_class
+            (literal)
+            (quote)
+            (range
+              (code_unit)
+              (code_unit)))))
+      (named_definition
+        (name)
+        (regex
+          (concat
+            (repetition
+              (repetition
+                (dstring)
+                (close))
+              (close))
+            (repetition
+              (parenthesized
+                (dstring))
+              (close))))))))
+
+==================================================
+Line directive and a comment next to a lookahead
+==================================================
+/*!re2c
+#line 7 "lexer.re"
+  "a" /* why */ / /* not */ "b" {}
+*/
+---
+
+(re2c
+  (global_block
+    (body
+      (linedir
+        (number)
+        (dstring))
+      (ordinary_rule
+        (pattern
+          (regex
+            (lookahead
+              (dstring)
+              (comment)
+              (comment)
+              (dstring))))
+        (action)))))

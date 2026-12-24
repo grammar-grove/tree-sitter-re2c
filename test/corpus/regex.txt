@@ -11,18 +11,21 @@ Regex/character class: - Empty
   (global_block
     (body
       (named_definition
-         name: (name)
-        value: (regex (character_class)))
+        name: (name)
+        value: (regex
+          (character_class)))
       (named_definition
-         name: (name)
-        value: (regex (character_class))))))
+        name: (name)
+        value: (regex
+          (character_class))))))
 
 ==================================================
-Regex/character class/literal: closing bracket
+Regex/character class/empty, any and escaped closing bracket
 ==================================================
 /*!re2c
-  bracket   = []];
-  bracket_n = [^]];
+  empty   = [];
+  any     = [^];
+  bracket = [\]a];
   */
 ---
 
@@ -30,13 +33,19 @@ Regex/character class/literal: closing bracket
   (global_block
     (body
       (named_definition
-         name: (name)
-        value: (regex
-          (character_class (literal))))
+        (name)
+        (regex
+          (character_class)))
       (named_definition
-         name: (name)
-        value: (regex
-          (character_class (literal)))))))
+        (name)
+        (regex
+          (character_class)))
+      (named_definition
+        (name)
+        (regex
+          (character_class
+            (quote)
+            (literal)))))))
 
 ==================================================
 Regex/character class/literal: opening bracket
@@ -51,13 +60,15 @@ Regex/character class/literal: opening bracket
   (global_block
     (body
       (named_definition
-         name: (name)
+        name: (name)
         value: (regex
-          (character_class (literal))))
+          (character_class
+            (literal))))
       (named_definition
-         name: (name)
+        name: (name)
         value: (regex
-          (character_class (literal)))))))
+          (character_class
+            (literal)))))))
 
 ==================================================
 Regex/character class/literal: hyphen-minus
@@ -73,7 +84,8 @@ Regex/character class/literal: hyphen-minus
       (named_definition
         name: (name)
         value: (regex
-          (character_class (literal)))))))
+          (character_class
+            (literal)))))))
 
 ==================================================
 Regex/character class/literal: hyphen minus (conflict)
@@ -88,18 +100,17 @@ Regex/character class/literal: hyphen minus (conflict)
   (global_block
     (body
       (named_definition
-         name: (name)
+        name: (name)
         value: (regex
           (character_class
             (literal)
             (literal))))
       (named_definition
-         name: (name)
+        name: (name)
         value: (regex
           (character_class
             (literal)
             (literal)))))))
-
 
 ==================================================
 Regex/character class/literal: circunflex
@@ -113,9 +124,10 @@ Regex/character class/literal: circunflex
   (global_block
     (body
       (named_definition
-         name: (name)
+        name: (name)
         value: (regex
-          (character_class (literal)))))))
+          (character_class
+            (literal)))))))
 
 ==================================================
 Regex/character class: a second "]" is rejected
@@ -126,6 +138,8 @@ Regex/character class: a second "]" is rejected
   brackets_n = [^[]];
   */
 ---
+
+
 
 ==================================================
 Regex/literal/strings

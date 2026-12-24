@@ -43,6 +43,13 @@
   "stags"
   "header"
   "getstate"
+  "types"
+  "conditions"
+  "svars"
+  "mvars"
+  "use"
+  "include"
+  (special_rule)
 ] @keyword
 
 [
@@ -78,6 +85,7 @@
   ":=>"
   "/"
   "|"
+  ":="
   "\\"
   "->"
   "^"
@@ -167,6 +175,8 @@
   "{" "}"
   "[" "]"
   "(" ")"
+  "(!"
+  "%{" "%}"
   "<" ">"
 ] @punctuation.bracket
 

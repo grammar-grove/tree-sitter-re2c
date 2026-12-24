@@ -16,6 +16,11 @@ const NAME = /[a-zA-Z_][a-zA-Z0-9_]*/;
 // or a run of `*` followed by neither `*` nor `/`.
 const COMMENT_BODY = /([^*]|\*+[^*/])*/;
 const COMMENT_END = /\*+\//;
+// The rest of a line of code. It stops before the `*/` that ends a block.
+const CODE_LINE = /([^\n*]|\*+[^*/\n])*/.source;
+// `:=` code runs to the end of the line and over every indented line that follows.
+const CONTINUATION = `(\\r?\\n([ \\t]*\\r?\\n)*[ \\t]+([^ \\t\\r\\n*]|\\*+[^*/\\n])${CODE_LINE})`;
+const LINE_CODE = new RegExp(`[ \\t]*(([^ \\t\\r\\n>*]|\\*+[^*/\\n])${CODE_LINE}${CONTINUATION}*|${CONTINUATION}+)`);
 
 module.exports = grammar({
   name: "re2c",
@@ -38,24 +43,10 @@ module.exports = grammar({
     $._esc_oct,
     $._clist,
     $._char_cls_expr,
-    $._bracket_literal,
     $._linenum,
   ],
 
   conflicts: ($) => [
-    // Actions can be described as:
-    // ```js
-    //    action: $ => seq('{', $._code_in_braces, '}')
-    // ```
-    // The `_code_in_braces` is inlined code that may contain pairs of braces.
-    //
-    // To deal with code with missing braces, this parser creates a conflict
-    // with all closing braces in the `code_in_braces`. The actions matches
-    // the farthest closing brace.
-    //
-    // It seems to work surprinsly well:
-    // See test/queries/action.txt
-    [$._code_in_braces],
     // Inside a character class, the hyphen-minus `-` may be a
     // literal or a range separator.
     // The parser need to lookahead one more token to see if
@@ -69,46 +60,101 @@ module.exports = grammar({
   rules: {
     re2c: ($) => repeat(choice($.host_lang, $._block)),
 
-    host_lang: ($) => token(/([^/]|\/[^*]|\/\*[^!])+/),
+    // Everything up to the next `/*!name` or `%{` block. `/*! text */` is an ordinary (documentation) comment.
+    host_lang: ($) => token(/([^/%]|\/[^*]|\/\*[^!]|\/\*![^a-z]|%[^{]|%\{[^\r\nlrumsgcih])+/),
 
     _block: ($) =>
-      seq(
-        "\/*!",
-        choice(
-          $.global_block,
-          $.local_block,
-          $.rules_block,
-          $.use_block,
-          $.max_block,
-          $.maxnmatch_block,
-          $.stags_block,
-          $.mtags_block,
-          $.getstate_block,
-          $.header_on_block,
-          $.header_off_block,
-          $.ignore_block,
+      choice(
+        seq(
+          "\/*!",
+          choice(
+            $.global_block,
+            $.local_block,
+            $.rules_block,
+            $.use_block,
+            $.max_block,
+            $.maxnmatch_block,
+            $.stags_block,
+            $.mtags_block,
+            $.svars_block,
+            $.mvars_block,
+            $.types_block,
+            $.conditions_block,
+            $.getstate_block,
+            $.header_on_block,
+            $.header_off_block,
+            $.include_block,
+            $.ignore_block,
+          ),
+          alias(token(COMMENT_END), "*/"),
         ),
-        alias(token(COMMENT_END), "*/"),
+        seq(
+          "%{",
+          choice(
+            alias($._percent_global_block, $.global_block),
+            alias($._percent_local_block, $.local_block),
+            alias($._percent_rules_block, $.rules_block),
+            alias($._percent_use_block, $.use_block),
+            alias($._percent_max_block, $.max_block),
+            alias($._percent_maxnmatch_block, $.maxnmatch_block),
+            alias($._percent_stags_block, $.stags_block),
+            alias($._percent_mtags_block, $.mtags_block),
+            alias($._percent_svars_block, $.svars_block),
+            alias($._percent_mvars_block, $.mvars_block),
+            alias($._percent_conditions_block, $.conditions_block),
+            alias($._percent_getstate_block, $.getstate_block),
+            alias($._percent_header_on_block, $.header_on_block),
+            alias($._percent_header_off_block, $.header_off_block),
+            alias($._percent_include_block, $.include_block),
+            alias($._percent_ignore_block, $.ignore_block),
+          ),
+          "%}",
+        ),
       ),
 
     global_block: ($) => seq(token.immediate("re2c"), optional($._block_name), optional($.body)),
     local_block: ($) => seq(suffix("local"), optional($._block_name), optional($.body)),
     rules_block: ($) => seq(suffix("rules"), optional($._block_name), optional($.body)),
 
+    // `%{ ... %}` is the same as `/*!re2c ... */`, and the kind of block follows the brace.
+    _percent_global_block: ($) => choice(seq($._block_name, optional($.body)), $.body),
+    _percent_local_block: ($) => seq(token.immediate("local"), optional($._block_name), optional($.body)),
+    _percent_rules_block: ($) => seq(token.immediate("rules"), optional($._block_name), optional($.body)),
+    _percent_use_block: ($) => seq(token.immediate("use"), optional($._block_name), optional($.body)),
+    _percent_max_block: ($) => seq(token.immediate("max"), optional($._special_block)),
+    _percent_maxnmatch_block: ($) => seq(token.immediate("maxnmatch"), optional($._special_block)),
+    _percent_stags_block: ($) => seq(token.immediate("stags"), optional($._special_block)),
+    _percent_mtags_block: ($) => seq(token.immediate("mtags"), optional($._special_block)),
+    _percent_svars_block: ($) => seq(token.immediate("svars"), optional($._special_block)),
+    _percent_mvars_block: ($) => seq(token.immediate("mvars"), optional($._special_block)),
+    _percent_conditions_block: ($) => seq(token.immediate("conditions"), optional($._special_block)),
+    _percent_getstate_block: ($) => seq(token.immediate("getstate"), optional($._special_block)),
+
     _block_name: ($) => seq(token.immediate(":"), alias(token.immediate(NAME), $.block_name)),
 
     //
     // Block directives
     // ----------------
-    use_block: ($) => seq(suffix("use"), optional($._block_name)),
-    max_block: ($) => seq(suffix("max"), optional($.block_list)),
-    maxnmatch_block: ($) => seq(suffix("maxnmatch"), optional($.block_list)),
-    types_block: ($) => seq(suffix("types"), optional($.block_list)),
-    getstate_block: ($) => seq(suffix("getstate"), optional($.block_list)),
-    stags_block: ($) => seq(suffix("stags"), optional($.block_list), repeat($._tag_directive)),
-    mtags_block: ($) => seq(suffix("mtags"), optional($.block_list), repeat($._tag_directive)),
+    use_block: ($) => seq(suffix("use"), optional($._block_name), optional($.body)),
+    max_block: ($) => seq(suffix("max"), optional($._special_block)),
+    maxnmatch_block: ($) => seq(suffix("maxnmatch"), optional($._special_block)),
+    types_block: ($) => seq(suffix("types"), optional($._special_block)),
+    conditions_block: ($) => seq(suffix("conditions"), optional($._special_block)),
+    getstate_block: ($) => seq(suffix("getstate"), optional($._special_block)),
+    stags_block: ($) => seq(suffix("stags"), optional($._special_block)),
+    mtags_block: ($) => seq(suffix("mtags"), optional($._special_block)),
+    svars_block: ($) => seq(suffix("svars"), optional($._special_block)),
+    mvars_block: ($) => seq(suffix("mvars"), optional($._special_block)),
 
-    include_block: ($) => seq(suffix("include"), / /, $._filename),
+    _percent_header_on_block: ($) => seq(token.immediate("header"), token.immediate(":"), token.immediate("on")),
+    _percent_header_off_block: ($) => seq(token.immediate("header"), token.immediate(":"), token.immediate("off")),
+    _percent_include_block: ($) => seq(token.immediate("include"), $._filename),
+    _percent_ignore_block: ($) => token.immediate(/ignore([^%]|%+[^%}])*/),
+
+    // The blocks that expand to generated code take a list of block names and a format for it.
+    _special_block: ($) => choice(seq($.block_list, repeat($._tag_directive)), repeat1($._tag_directive)),
+
+    include_block: ($) => seq(suffix("include"), $._filename),
 
     header_on_block: ($) => seq(suffix(suffix("header"), "on", true)),
     header_off_block: ($) => seq(suffix(suffix("header"), "off", true)),
@@ -172,6 +218,7 @@ module.exports = grammar({
           $.set_startlabel,
           $.set_posixcaptures,
           $.set_header,
+          $.set_option,
         ),
         ";",
       ),
@@ -188,28 +235,37 @@ module.exports = grammar({
         ),
       ),
 
-    set_flags: ($) => seq(token.immediate("flags"), $._option_name, "=", $._conf_value),
-    define: ($) => seq(token.immediate("define"), $._option_name, "=", $._conf_value),
-    set_cond: ($) => seq(token.immediate("cond"), $._option_name, "=", $._conf_value),
-    set_label: ($) => seq(token.immediate("label"), $._option_name, "=", $._conf_value),
-    set_variable: ($) => seq(token.immediate("variable"), $._option_name, "=", $._conf_value),
-    set_yych: ($) => seq(token.immediate("yych"), $._option_name, "=", $._conf_value),
-    set_state: ($) => seq(token.immediate("state"), $._option_name, "=", $._conf_value),
-    set_yybm: ($) => seq(token.immediate("yybm"), $._option_name, "=", $._conf_value),
-    set_cgoto: ($) => seq(token.immediate("cgoto"), $._option_name, "=", $._conf_value),
-    set_api: ($) => seq(token.immediate("api"), $._option_name, "=", $._conf_value),
+    set_flags: ($) => seq(token.immediate("flags"), optional($._option_name), "=", $._conf_value),
+    define: ($) => seq(token.immediate("define"), optional($._option_name), "=", $._conf_value),
+    set_cond: ($) => seq(token.immediate("cond"), optional($._option_name), "=", $._conf_value),
+    set_label: ($) => seq(token.immediate("label"), optional($._option_name), "=", $._conf_value),
+    set_variable: ($) => seq(token.immediate("variable"), optional($._option_name), "=", $._conf_value),
+    set_yych: ($) => seq(token.immediate("yych"), optional($._option_name), "=", $._conf_value),
+    set_state: ($) => seq(token.immediate("state"), optional($._option_name), "=", $._conf_value),
+    set_yybm: ($) => seq(token.immediate("yybm"), optional($._option_name), "=", $._conf_value),
+    set_cgoto: ($) => seq(token.immediate("cgoto"), optional($._option_name), "=", $._conf_value),
+    set_api: ($) => seq(token.immediate("api"), optional($._option_name), "=", $._conf_value),
     set_tags: ($) => seq(token.immediate("tags"), optional($._option_name), "=", $._conf_value),
-    set_indent: ($) => seq(token.immediate("indent"), $._option_name, "=", $._conf_value),
-    set_yyfill: ($) => seq(token.immediate("yyfill"), $._option_name, "=", $._conf_value),
+    set_indent: ($) => seq(token.immediate("indent"), optional($._option_name), "=", $._conf_value),
+    set_yyfill: ($) => seq(token.immediate("yyfill"), optional($._option_name), "=", $._conf_value),
     // configurations without options
-    set_eof: ($) => seq(token.immediate("eof"), "=", $._conf_value),
-    set_sentinel: ($) => seq(token.immediate("sentinel"), "=", $._conf_value),
-    set_condprefix: ($) => seq(token.immediate("condprefix"), "=", $._conf_value),
-    set_condenumprefix: ($) => seq(token.immediate("condenumprefix"), "=", $._conf_value),
-    set_labelprefix: ($) => seq(token.immediate("labelprefix"), "=", $._conf_value),
-    set_startlabel: ($) => seq(token.immediate("startlabel"), "=", $._conf_value),
-    set_posixcaptures: ($) => seq(token.immediate("posix-captures"), "=", $._conf_value),
-    set_header: ($) => seq(token.immediate("header"), "=", $._conf_value),
+    set_eof: ($) => seq(token.immediate("eof"), optional($._option_name), "=", $._conf_value),
+    set_sentinel: ($) => seq(token.immediate("sentinel"), optional($._option_name), "=", $._conf_value),
+    set_condprefix: ($) => seq(token.immediate("condprefix"), optional($._option_name), "=", $._conf_value),
+    set_condenumprefix: ($) => seq(token.immediate("condenumprefix"), optional($._option_name), "=", $._conf_value),
+    set_labelprefix: ($) => seq(token.immediate("labelprefix"), optional($._option_name), "=", $._conf_value),
+    set_startlabel: ($) => seq(token.immediate("startlabel"), optional($._option_name), "=", $._conf_value),
+    set_posixcaptures: ($) => seq(token.immediate("posix-captures"), optional($._option_name), "=", $._conf_value),
+    set_header: ($) => seq(token.immediate("header"), optional($._option_name), "=", $._conf_value),
+
+    // Every other configuration, such as `re2c:encoding:utf8` or `re2c:computed-gotos`.
+    set_option: ($) =>
+      seq(
+        field("option", alias(token.immediate(/[a-zA-Z][a-zA-Z0-9_-]*/), $.option_name)),
+        optional($._option_name),
+        "=",
+        $._conf_value,
+      ),
 
     _conf_value: ($) =>
       field(
@@ -219,18 +275,28 @@ module.exports = grammar({
           $.input_conf,
           $.empty_class_conf,
           $.api_style,
-          $._string,
+          // Adjacent strings are joined.
+          repeat1($._string),
           $.number,
-          $._name,
-          // C primaries
-          $.field_expression,
+          seq(
+            choice($._name, $.field_expression),
+            optional(alias(token.immediate(prec(-1, /[^\s;'"][^\s;]*/)), $.code)),
+          ),
+          // Any other code, up to a space or `;`.
+          alias(token(prec(-2, /[^\s;'"a-zA-Z_\/][^\s;]*|\{[^{}]*\}|\[("([^"\\\n]|\\.)*"|[^\]"\n])*\]/)), $.code),
         ),
       ),
 
     // only sypport very simple (yet the most common)
     // field expressions
     field_expression: ($) =>
-      seq(field("argument", $.identifier), field("operator", choice(".", "->")), field("field", $._field_identifier)),
+      prec.left(
+        seq(
+          field("argument", choice($.identifier, $.field_expression)),
+          field("operator", choice(".", "->")),
+          field("field", $._field_identifier),
+        ),
+      ),
 
     _field_identifier: ($) => alias($.identifier, $.field_identifier),
 
@@ -271,9 +337,14 @@ module.exports = grammar({
 
     _clist: ($) => choice(seq(repeat(seq($._label, ",")), $._label), seq(alias("*", $.any))),
 
-    pattern: ($) => choice($.regex, alias("*", $.default), alias("$", $.end_of_input)),
+    pattern: ($) =>
+      choice($.regex, alias("*", $.default), alias(choice("!entry", "!pre_rule", "!post_rule"), $.special_rule)),
 
-    action: ($) => seq("{", optional(alias($.code_block, $.host_lang)), prec.dynamic(1, "}")),
+    action: ($) =>
+      choice(
+        seq("{", optional(alias($.code_block, $.host_lang)), "}"),
+        seq(":=", optional(alias(token.immediate(LINE_CODE), $.host_lang))),
+      ),
 
     code_block: ($) => repeat1($._code_in_braces),
 
@@ -283,9 +354,13 @@ module.exports = grammar({
         // so, there is no need to deal with them here
         /"([^"\\\n]|\\.)*"/,
         /'([^'\\\n]|\\.)*'/,
-        /[^{}"'\/]+/,
+        /[^{}"'`\/]+/,
+        // A division, which must lose to the start of a comment.
+        token(prec(-2, "/")),
+        // Go raw strings and JavaScript templates.
+        /`[^`]*`/,
         /\\[^{}"'\/]/,
-        seq("{", repeat($._code_in_braces), optional("}")),
+        seq("{", repeat($._code_in_braces), "}"),
         // Rust lifetimes
         /'\w+/,
       ),
@@ -304,7 +379,13 @@ module.exports = grammar({
     // ===================
     regex: ($) => choice($.lookahead, $._pattern_expr),
 
-    lookahead: ($) => seq(field("expr", $._pattern_expr), field("operator", "/"), field("lookahead", $._pattern_expr)),
+    // The `/` must lose to the start of a comment.
+    lookahead: ($) =>
+      seq(
+        field("expr", $._pattern_expr),
+        field("operator", alias(token(prec(-2, "/")), "/")),
+        field("lookahead", $._pattern_expr),
+      ),
 
     _pattern_expr: ($) => choice($.alternation, $._alt_expr),
 
@@ -324,9 +405,9 @@ module.exports = grammar({
 
     _cat_expr: ($) => choice($.repetition, $._atom),
 
-    repetition: ($) => choice(seq($._atom, $.limits), seq($._atom, $.close)),
+    repetition: ($) => seq(choice($._atom, $.repetition), choice($.limits, $.close)),
 
-    close: ($) => choice(token.immediate("*"), token.immediate("+"), token.immediate("?")),
+    close: ($) => choice("*", "+", "?"),
 
     limits: ($) =>
       choice(
@@ -349,23 +430,18 @@ module.exports = grammar({
         $._name,
         $.stag,
         $.mtag,
+        // `$` matches the end of input.
+        alias("$", $.end_of_input),
       ),
 
-    parenthesized: ($) => seq("(", $._pattern_expr, ")"),
+    // `(!x)` does not capture.
+    parenthesized: ($) => seq(choice("(", "(!"), $._pattern_expr, ")"),
 
     //
     // Character class
     // ---------------
     character_class: ($) =>
-      seq(
-        "[",
-        optional(token.immediate("^")),
-        optional($._bracket_literal),
-        repeat($._char_cls_expr),
-        token.immediate("]"),
-      ),
-
-    _bracket_literal: ($) => alias(token.immediate("]"), $.literal),
+      seq("[", optional(token.immediate(prec(4, "^"))), repeat($._char_cls_expr), token.immediate("]")),
 
     _char_cls_expr: ($) => choice($.range, $._codepoint),
 
@@ -380,7 +456,9 @@ module.exports = grammar({
 
     literal: ($) =>
       choice(
-        token.immediate(prec(-1, /./)),
+        // Above whitespace and comments, which are not skipped inside a class. `]` and `\` are not literals.
+        token.immediate(prec(3, /[^\\\]\n\-]/)),
+        token.immediate(prec(3, /\x00/)),
         token.immediate(/-/), // create conflict
       ),
 
@@ -401,7 +479,8 @@ module.exports = grammar({
     // ---------------
     _escape: ($) => choice($.quote, $.ctrl_code, $.code_unit),
 
-    quote: ($) => token(seq("\\", choice("\\", "]", "-", '"', '"'))),
+    // Any other escaped character stands for itself.
+    quote: ($) => token(seq("\\", /[^abfnrtvxXuU0-7\n]/)),
 
     ctrl_code: ($) => token(seq("\\", choice("a", "b", "f", "n", "r", "t", "v"))),
 
@@ -423,9 +502,9 @@ module.exports = grammar({
 
     _esc_oct: ($) =>
       choice(
-        token(seq("\\", /[0-2][0-7]{2}/)),
+        token(seq("\\", /[0-3][0-7]{2}/)),
         // Improve error recovery. See note in _esc_hex
-        seq(token(seq("\\", /[0-2][0-7]{0,1}/)), $.oct_digit),
+        seq(token(seq("\\", /[0-3][0-7]{0,1}/)), $.oct_digit),
       ),
 
     // Should only be used in used on error recovery.
@@ -455,7 +534,12 @@ module.exports = grammar({
         token(prec(-1, seq("/*", COMMENT_BODY, optional(COMMENT_END)))),
       ),
 
-    linedir: ($) => seq("#", "line", $._filename, optional($._linenum), /\r?\n/),
+    linedir: ($) =>
+      seq(
+        token(prec(2, seq("#", /[ \t]*/, "line"))),
+        choice(seq($._linenum, optional($._filename)), seq($._filename, optional($._linenum))),
+        /\r?\n/,
+      ),
 
     // LINT: shall be positive
     _linenum: ($) => field("linenum", $.number),

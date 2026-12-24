@@ -12,6 +12,10 @@
         "named": true
       },
       {
+        "type": "end_of_input",
+        "named": true
+      },
+      {
         "type": "mtag",
         "named": true
       },
@@ -286,6 +290,29 @@
     }
   },
   {
+    "type": "conditions_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "block_list",
+          "named": true
+        },
+        {
+          "type": "format_directive",
+          "named": true
+        },
+        {
+          "type": "separator_directive",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "configuration",
     "named": true,
     "fields": {},
@@ -339,6 +366,10 @@
         },
         {
           "type": "set_labelprefix",
+          "named": true
+        },
+        {
+          "type": "set_option",
           "named": true
         },
         {
@@ -396,7 +427,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -405,11 +436,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -527,6 +562,10 @@
         "required": true,
         "types": [
           {
+            "type": "field_expression",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           }
@@ -583,11 +622,19 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
           "type": "block_list",
+          "named": true
+        },
+        {
+          "type": "format_directive",
+          "named": true
+        },
+        {
+          "type": "separator_directive",
           "named": true
         }
       ]
@@ -629,6 +676,26 @@
   },
   {
     "type": "include",
+    "named": true,
+    "fields": {
+      "filename": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "dstring",
+            "named": true
+          },
+          {
+            "type": "sstring",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "include_block",
     "named": true,
     "fields": {
       "filename": {
@@ -694,7 +761,7 @@
     "fields": {
       "filename": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "dstring",
@@ -815,11 +882,19 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
           "type": "block_list",
+          "named": true
+        },
+        {
+          "type": "format_directive",
+          "named": true
+        },
+        {
+          "type": "separator_directive",
           "named": true
         }
       ]
@@ -830,11 +905,19 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
           "type": "block_list",
+          "named": true
+        },
+        {
+          "type": "format_directive",
+          "named": true
+        },
+        {
+          "type": "separator_directive",
           "named": true
         }
       ]
@@ -847,6 +930,29 @@
   },
   {
     "type": "mtags_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "block_list",
+          "named": true
+        },
+        {
+          "type": "format_directive",
+          "named": true
+        },
+        {
+          "type": "separator_directive",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mvars_block",
     "named": true,
     "fields": {},
     "children": {
@@ -962,11 +1068,11 @@
           "named": true
         },
         {
-          "type": "end_of_input",
+          "type": "regex",
           "named": true
         },
         {
-          "type": "regex",
+          "type": "special_rule",
           "named": true
         }
       ]
@@ -1016,6 +1122,10 @@
       "required": false,
       "types": [
         {
+          "type": "conditions_block",
+          "named": true
+        },
+        {
           "type": "getstate_block",
           "named": true
         },
@@ -1040,6 +1150,10 @@
           "named": true
         },
         {
+          "type": "include_block",
+          "named": true
+        },
+        {
           "type": "local_block",
           "named": true
         },
@@ -1056,11 +1170,23 @@
           "named": true
         },
         {
+          "type": "mvars_block",
+          "named": true
+        },
+        {
           "type": "rules_block",
           "named": true
         },
         {
           "type": "stags_block",
+          "named": true
+        },
+        {
+          "type": "svars_block",
+          "named": true
+        },
+        {
+          "type": "types_block",
           "named": true
         },
         {
@@ -1124,6 +1250,10 @@
         {
           "type": "limits",
           "named": true
+        },
+        {
+          "type": "repetition",
+          "named": true
         }
       ]
     }
@@ -1183,7 +1313,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -1192,11 +1322,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1251,7 +1385,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -1260,11 +1394,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1319,7 +1457,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -1328,11 +1466,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1375,12 +1517,36 @@
     "type": "set_condenumprefix",
     "named": true,
     "fields": {
-      "value": {
+      "field": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1423,12 +1589,36 @@
     "type": "set_condprefix",
     "named": true,
     "fields": {
-      "value": {
+      "field": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1471,12 +1661,36 @@
     "type": "set_eof",
     "named": true,
     "fields": {
-      "value": {
+      "field": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1531,7 +1745,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -1540,11 +1754,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1587,12 +1805,36 @@
     "type": "set_header",
     "named": true,
     "fields": {
-      "value": {
+      "field": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1647,7 +1889,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -1656,11 +1898,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1715,7 +1961,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -1724,11 +1970,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1771,12 +2021,108 @@
     "type": "set_labelprefix",
     "named": true,
     "fields": {
-      "value": {
+      "field": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
+            "named": true
+          },
+          {
+            "type": "dstring",
+            "named": true
+          },
+          {
+            "type": "empty_class_conf",
+            "named": true
+          },
+          {
+            "type": "encoding_policy",
+            "named": true
+          },
+          {
+            "type": "field_expression",
+            "named": true
+          },
+          {
+            "type": "input_conf",
+            "named": true
+          },
+          {
+            "type": "name",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "sstring",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "set_option",
+    "named": true,
+    "fields": {
+      "field": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1819,12 +2165,36 @@
     "type": "set_posixcaptures",
     "named": true,
     "fields": {
-      "value": {
+      "field": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1867,12 +2237,36 @@
     "type": "set_sentinel",
     "named": true,
     "fields": {
-      "value": {
+      "field": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1915,12 +2309,36 @@
     "type": "set_startlabel",
     "named": true,
     "fields": {
-      "value": {
+      "field": {
         "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "option_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -1975,7 +2393,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -1984,11 +2402,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -2052,11 +2474,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -2111,7 +2537,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -2120,11 +2546,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -2179,7 +2609,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -2188,11 +2618,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -2247,7 +2681,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -2256,11 +2690,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -2315,7 +2753,7 @@
       },
       "option": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "option_name",
@@ -2324,11 +2762,15 @@
         ]
       },
       "value": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "api_style",
+            "named": true
+          },
+          {
+            "type": "code",
             "named": true
           },
           {
@@ -2412,6 +2854,52 @@
     }
   },
   {
+    "type": "svars_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "block_list",
+          "named": true
+        },
+        {
+          "type": "format_directive",
+          "named": true
+        },
+        {
+          "type": "separator_directive",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "types_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "block_list",
+          "named": true
+        },
+        {
+          "type": "format_directive",
+          "named": true
+        },
+        {
+          "type": "separator_directive",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "use",
     "named": true,
     "fields": {},
@@ -2431,11 +2919,15 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
           "type": "block_name",
+          "named": true
+        },
+        {
+          "type": "body",
           "named": true
         }
       ]
@@ -2463,7 +2955,19 @@
     "named": false
   },
   {
+    "type": "%{",
+    "named": false
+  },
+  {
+    "type": "%}",
+    "named": false
+  },
+  {
     "type": "(",
+    "named": false
+  },
+  {
+    "type": "(!",
     "named": false
   },
   {
@@ -2512,6 +3016,10 @@
   },
   {
     "type": ":",
+    "named": false
+  },
+  {
+    "type": ":=",
     "named": false
   },
   {
@@ -2579,11 +3087,19 @@
     "named": false
   },
   {
+    "type": "code",
+    "named": true
+  },
+  {
     "type": "cond",
     "named": false
   },
   {
     "type": "condenumprefix",
+    "named": false
+  },
+  {
+    "type": "conditions",
     "named": false
   },
   {
@@ -2675,6 +3191,10 @@
     "named": true
   },
   {
+    "type": "include",
+    "named": false
+  },
+  {
     "type": "indent",
     "named": false
   },
@@ -2688,10 +3208,6 @@
   },
   {
     "type": "labelprefix",
-    "named": false
-  },
-  {
-    "type": "line",
     "named": false
   },
   {
@@ -2716,6 +3232,10 @@
   },
   {
     "type": "mtags",
+    "named": false
+  },
+  {
+    "type": "mvars",
     "named": false
   },
   {
@@ -2763,6 +3283,10 @@
     "named": false
   },
   {
+    "type": "special_rule",
+    "named": true
+  },
+  {
     "type": "sstring",
     "named": true
   },
@@ -2783,7 +3307,15 @@
     "named": false
   },
   {
+    "type": "svars",
+    "named": false
+  },
+  {
     "type": "tags",
+    "named": false
+  },
+  {
+    "type": "types",
     "named": false
   },
   {

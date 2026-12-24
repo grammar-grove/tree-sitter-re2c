@@ -5,3 +5,7 @@
     digit = [0-9];
 //  ^ type
 */
+/*!re2c
+    !entry { }
+//  ^ keyword
+*/

@@ -31,6 +31,14 @@ mise run format
 Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
 pins commits by SHA.
 
+## Known limitations
+
+- Flex compatibility syntax (`-F`): `{name}` references, definitions without `=`, and raw non-ASCII characters are
+  not parsed. It is a different language selected by a command-line flag, and `{name}` cannot be told from an action.
+- Host code is not parsed. In an action, a single quote is read as the start of a character or string literal, so
+  OCaml and Haskell names ending in a prime can end the action early.
+- As re2c does, a `:=` action takes every following indented line. A brace that is never closed is a syntax error.
+
 ## License
 
 [MIT](LICENSE), with the upstream authors' copyright retained.

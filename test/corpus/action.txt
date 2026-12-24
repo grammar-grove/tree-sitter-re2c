@@ -12,16 +12,19 @@ Rule/action/code block: Minimal
     (body
       (ordinary_rule
         (pattern
-          (regex (name)))
+          (regex
+            (name)))
         (action))
       (ordinary_rule
         (pattern
-          (regex (name)))
+          (regex
+            (name)))
         (action
           (host_lang)))
       (ordinary_rule
         (pattern
-          (regex (name)))
+          (regex
+            (name)))
         (action
           (host_lang))))))
 
@@ -40,22 +43,25 @@ Rule/action/code block: Nested blocks (matching pairs)
     (body
       (ordinary_rule
         (pattern
-          (regex (name)))
+          (regex
+            (name)))
         (action
           (host_lang)))
       (ordinary_rule
         (pattern
-          (regex (name)))
+          (regex
+            (name)))
         (action
           (host_lang)))
       (ordinary_rule
         (pattern
-          (regex (name)))
+          (regex
+            (name)))
         (action
           (host_lang))))))
 
 ===============================================================
-Rule/action/code block: Nested blocks (missing closing bracket)
+Rule/action/code block: Unclosed braces are an error
 ===============================================================
 /*!re2c
   foo {{}
@@ -65,24 +71,10 @@ Rule/action/code block: Nested blocks (missing closing bracket)
 ---
 
 (re2c
-  (global_block
-    (body
-      (ordinary_rule
-        (pattern
-          (regex (name)))
-        (action
-          (host_lang)))
-      (ordinary_rule
-        (pattern
-          (regex (name)))
-        (action
-          (host_lang)))
-      (ordinary_rule
-        (pattern
-          (regex (name)))
-        (action
-          (host_lang))))))
-
+  (ERROR
+    (pattern
+      (regex
+        (name)))))
 
 ===============================================================
 Rule/action/code block: Nesting {foo{}bar}
@@ -97,6 +89,7 @@ Rule/action/code block: Nesting {foo{}bar}
     (body
       (ordinary_rule
         (pattern
-          (regex (name)))
+          (regex
+            (name)))
         (action
           (host_lang))))))
