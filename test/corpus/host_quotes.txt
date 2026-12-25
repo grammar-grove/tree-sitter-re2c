@@ -1,0 +1,48 @@
+================================================================================
+Primed names in actions
+================================================================================
+
+/*!re2c
+  "a" { let c = x' in c }
+  "b" { g x' }
+*/
+
+--------------------------------------------------------------------------------
+
+(re2c
+  (global_block
+    (body
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action
+          (host_lang)))
+      (ordinary_rule
+        (pattern
+          (regex
+            (dstring)))
+        (action
+          (host_lang)))))
+  (host_lang))
+
+================================================================================
+Configurations with an empty value
+================================================================================
+
+/*!re2c
+  re2c:startlabel = ;
+  re2c:cond:divider = ;
+*/
+
+--------------------------------------------------------------------------------
+
+(re2c
+  (global_block
+    (body
+      (configuration
+        (set_startlabel))
+      (configuration
+        (set_cond
+          (option_name)))))
+  (host_lang))

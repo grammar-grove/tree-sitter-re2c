@@ -35,8 +35,9 @@ pins commits by SHA.
 
 - Flex compatibility syntax (`-F`): `{name}` references, definitions without `=`, and raw non-ASCII characters are
   not parsed. It is a different language selected by a command-line flag, and `{name}` cannot be told from an action.
-- Host code is not parsed. In an action, a single quote is read as the start of a character or string literal, so
-  OCaml and Haskell names ending in a prime can end the action early.
+- Host code is not parsed. In an action, a single quote starts a character or string literal whenever another quote
+  follows on the line, because the host language is not known. Two OCaml or Haskell names ending in a prime, or one
+  before a character literal, can therefore hide a brace and end the action early.
 - As re2c does, a `:=` action takes every following indented line. A brace that is never closed is a syntax error.
 
 ## License

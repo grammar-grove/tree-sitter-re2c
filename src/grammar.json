@@ -1865,8 +1865,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -1897,8 +1905,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -1929,8 +1945,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -1961,8 +1985,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -1993,8 +2025,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2025,8 +2065,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2057,8 +2105,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2089,8 +2145,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2121,8 +2185,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2153,8 +2225,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2185,8 +2265,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2217,8 +2305,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2249,8 +2345,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2281,8 +2385,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2313,8 +2425,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2345,8 +2465,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2377,8 +2505,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2409,8 +2545,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2441,8 +2585,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2473,8 +2625,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2505,8 +2665,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -2546,8 +2714,16 @@
           "value": "="
         },
         {
-          "type": "SYMBOL",
-          "name": "_conf_value"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_conf_value"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -3218,6 +3394,17 @@
         {
           "type": "PATTERN",
           "value": "'\\w+"
+        },
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": -3,
+            "content": {
+              "type": "STRING",
+              "value": "'"
+            }
+          }
         }
       ]
     },

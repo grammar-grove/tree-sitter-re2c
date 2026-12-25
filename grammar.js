@@ -235,28 +235,30 @@ module.exports = grammar({
         ),
       ),
 
-    set_flags: ($) => seq(token.immediate("flags"), optional($._option_name), "=", $._conf_value),
-    define: ($) => seq(token.immediate("define"), optional($._option_name), "=", $._conf_value),
-    set_cond: ($) => seq(token.immediate("cond"), optional($._option_name), "=", $._conf_value),
-    set_label: ($) => seq(token.immediate("label"), optional($._option_name), "=", $._conf_value),
-    set_variable: ($) => seq(token.immediate("variable"), optional($._option_name), "=", $._conf_value),
-    set_yych: ($) => seq(token.immediate("yych"), optional($._option_name), "=", $._conf_value),
-    set_state: ($) => seq(token.immediate("state"), optional($._option_name), "=", $._conf_value),
-    set_yybm: ($) => seq(token.immediate("yybm"), optional($._option_name), "=", $._conf_value),
-    set_cgoto: ($) => seq(token.immediate("cgoto"), optional($._option_name), "=", $._conf_value),
-    set_api: ($) => seq(token.immediate("api"), optional($._option_name), "=", $._conf_value),
-    set_tags: ($) => seq(token.immediate("tags"), optional($._option_name), "=", $._conf_value),
-    set_indent: ($) => seq(token.immediate("indent"), optional($._option_name), "=", $._conf_value),
-    set_yyfill: ($) => seq(token.immediate("yyfill"), optional($._option_name), "=", $._conf_value),
+    set_flags: ($) => seq(token.immediate("flags"), optional($._option_name), "=", optional($._conf_value)),
+    define: ($) => seq(token.immediate("define"), optional($._option_name), "=", optional($._conf_value)),
+    set_cond: ($) => seq(token.immediate("cond"), optional($._option_name), "=", optional($._conf_value)),
+    set_label: ($) => seq(token.immediate("label"), optional($._option_name), "=", optional($._conf_value)),
+    set_variable: ($) => seq(token.immediate("variable"), optional($._option_name), "=", optional($._conf_value)),
+    set_yych: ($) => seq(token.immediate("yych"), optional($._option_name), "=", optional($._conf_value)),
+    set_state: ($) => seq(token.immediate("state"), optional($._option_name), "=", optional($._conf_value)),
+    set_yybm: ($) => seq(token.immediate("yybm"), optional($._option_name), "=", optional($._conf_value)),
+    set_cgoto: ($) => seq(token.immediate("cgoto"), optional($._option_name), "=", optional($._conf_value)),
+    set_api: ($) => seq(token.immediate("api"), optional($._option_name), "=", optional($._conf_value)),
+    set_tags: ($) => seq(token.immediate("tags"), optional($._option_name), "=", optional($._conf_value)),
+    set_indent: ($) => seq(token.immediate("indent"), optional($._option_name), "=", optional($._conf_value)),
+    set_yyfill: ($) => seq(token.immediate("yyfill"), optional($._option_name), "=", optional($._conf_value)),
     // configurations without options
-    set_eof: ($) => seq(token.immediate("eof"), optional($._option_name), "=", $._conf_value),
-    set_sentinel: ($) => seq(token.immediate("sentinel"), optional($._option_name), "=", $._conf_value),
-    set_condprefix: ($) => seq(token.immediate("condprefix"), optional($._option_name), "=", $._conf_value),
-    set_condenumprefix: ($) => seq(token.immediate("condenumprefix"), optional($._option_name), "=", $._conf_value),
-    set_labelprefix: ($) => seq(token.immediate("labelprefix"), optional($._option_name), "=", $._conf_value),
-    set_startlabel: ($) => seq(token.immediate("startlabel"), optional($._option_name), "=", $._conf_value),
-    set_posixcaptures: ($) => seq(token.immediate("posix-captures"), optional($._option_name), "=", $._conf_value),
-    set_header: ($) => seq(token.immediate("header"), optional($._option_name), "=", $._conf_value),
+    set_eof: ($) => seq(token.immediate("eof"), optional($._option_name), "=", optional($._conf_value)),
+    set_sentinel: ($) => seq(token.immediate("sentinel"), optional($._option_name), "=", optional($._conf_value)),
+    set_condprefix: ($) => seq(token.immediate("condprefix"), optional($._option_name), "=", optional($._conf_value)),
+    set_condenumprefix: ($) =>
+      seq(token.immediate("condenumprefix"), optional($._option_name), "=", optional($._conf_value)),
+    set_labelprefix: ($) => seq(token.immediate("labelprefix"), optional($._option_name), "=", optional($._conf_value)),
+    set_startlabel: ($) => seq(token.immediate("startlabel"), optional($._option_name), "=", optional($._conf_value)),
+    set_posixcaptures: ($) =>
+      seq(token.immediate("posix-captures"), optional($._option_name), "=", optional($._conf_value)),
+    set_header: ($) => seq(token.immediate("header"), optional($._option_name), "=", optional($._conf_value)),
 
     // Every other configuration, such as `re2c:encoding:utf8` or `re2c:computed-gotos`.
     set_option: ($) =>
@@ -264,7 +266,7 @@ module.exports = grammar({
         field("option", alias(token.immediate(/[a-zA-Z][a-zA-Z0-9_-]*/), $.option_name)),
         optional($._option_name),
         "=",
-        $._conf_value,
+        optional($._conf_value),
       ),
 
     _conf_value: ($) =>
@@ -363,6 +365,8 @@ module.exports = grammar({
         seq("{", repeat($._code_in_braces), "}"),
         // Rust lifetimes
         /'\w+/,
+        // A prime that opens no literal, as in the OCaml and Haskell name `x'`.
+        token(prec(-3, "'")),
       ),
 
     //
